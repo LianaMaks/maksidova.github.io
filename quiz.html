@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Проверка знаний по материалам курса Живая История.">
+  <title>Тест — Живая История</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap header">
+  <a class="brand" href="index.html"><svg viewBox="0 0 100 65" fill="none"><path d="M5 55 34 22 48 38 65 8 96 55H5Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="m26 55 22-24 13 15 8-12 15 21" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><span>Живая<br>История</span></a>
+
+  <div class="header-right">
+    <a class="header-test-link" href="quiz.html">Тесты</a>
+    <button class="menu-btn" aria-label="Открыть меню">☰</button>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">Главная</a>
+    <a class="active" aria-current="page" href="history.html">История</a>
+    <a href="culture.html">Культура</a>
+    <a href="places.html">Достопримечательности</a>
+    <a href="languages.html">Языки</a>
+    <a href="quiz.html">Тесты</a>
+    <a href="about.html">О проекте</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap page-heading">
+      <div class="crumb"><a href="index.html">Главная</a> / Тестирование</div>
+      <div class="eyebrow">Живая История · Проверка знаний</div>
+      <h1 id="quizTitle">Тестирование</h1>
+      <p id="quizSubtitle">Выберите тему и проверьте свои знания.</p>
+    </div>
+  </section>
+
+  <div class="wrap content-layout">
+    <article class="panel quiz-page">
+      <div id="quizApp"></div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <strong>⌁ Живая История</strong>
+    <small>Сохраняя прошлое — создаём будущее</small>
+    <small>© 2026 Живая История</small>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+/* ================== ДАННЫЕ ТЕСТОВ ================== */
+const QUIZZES = {
+  kabardians: {
+    title: "Кабардинцы",
+    back: "lesson-kabardians.html",
+    backLabel: "К уроку «Кабардинцы»",
+    questions: [
+      { q: "К какой группе народов относятся кабардинцы?", options: ["Адыгские народы", "Тюркские народы", "Славянские народы"], correct: 0 },
+      { q: "Где исторически проживают кабардинцы?", options: ["На Северном Кавказе", "В Сибири", "На Урале"], correct: 0 },
+      { q: "Что занимает важное место в культуре кабардинцев?", options: ["Воинская культура и этикет", "Мореплавание", "Кочевое скотоводство в степях"], correct: 0 }
+    ]
+  },
+
+  balkarians: {
+    title: "Балкарцы",
+    back: "lesson-balkarians.html",
+    backLabel: "К уроку «Балкарцы»",
+    questions: [
+      { q: "Где исторически проживали балкарцы?", options: ["В горных ущельях Кавказа", "В степях Поволжья", "На побережье Балтики"], correct: 0 },
+      { q: "Что особенно важно в культуре балкарцев?", options: ["Родовые традиции и память предков", "Морские путешествия", "Городская торговля"], correct: 0 },
+      { q: "Какие качества ценятся в балкарском обществе?", options: ["Гостеприимство и взаимопомощь", "Индивидуализм", "Соперничество"], correct: 0 }
+    ]
+  },
+
+  "kabarda-balkaria": {
+    title: "Кабарда и Балкария",
+    back: "lesson-kabarda-balkaria.html",
+    backLabel: "К уроку «Кабарда и Балкария»",
+    questions: [
+      { q: "Что объединяет Кабарду и Балкарию?", options: ["Общий регион и исторические связи", "Один язык", "Одна религия"], correct: 0 },
+      { q: "Что влияло на историю региона?", options: ["Горные традиции и торговые пути", "Только морская торговля", "Изоляция от мира"], correct: 0 },
+      { q: "Где находится Кабардино-Балкария?", options: ["На Северном Кавказе", "В Средней Азии", "В Закавказье"], correct: 0 }
+    ]
+  },
+
+  adige: {
+    title: "Адыгэ Хабзэ",
+    back: "lesson-adige.html",
+    backLabel: "К уроку «Адыгэ Хабзэ»",
+    questions: [
+      { q: "Что такое Адыгэ Хабзэ?", options: ["Традиционный танец", "Кодекс чести и норм поведения", "Народный праздник"], correct: 1 },
+      { q: "Какое качество особенно ценится в Адыгэ Хабзэ?", options: ["Сдержанность и достоинство", "Богатство", "Скорость"], correct: 0 },
+      { q: "Как Адыгэ Хабзэ относится к старшим?", options: ["Как к равным", "С уважением и почтением", "Не упоминает их"], correct: 1 }
+    ]
+  },
+
+  taulu: {
+    title: "Таулу Адет",
+    back: "lesson-taulu.html",
+    backLabel: "К уроку «Таулу Адет»",
+    questions: [
+      { q: "Что такое Таулу Адет?", options: ["Система обычаев балкарского народа", "Горный маршрут", "Вид ремесла"], correct: 0 },
+      { q: "Что особенно важно в Таулу Адет?", options: ["Соперничество", "Уважение к старшим и взаимопомощь", "Богатство"], correct: 1 },
+      { q: "Как относится Таулу Адет к семейной памяти?", options: ["Не придаёт значения", "Бережно хранит", "Запрещает"], correct: 1 }
+    ]
+  },
+
+  places: {
+    title: "Достопримечательности КБР",
+    back: "places.html",
+    backLabel: "К разделу «Достопримечательности»",
+    questions: [
+      { q: "Какая гора — высочайшая вершина России и Европы?", options: ["Казбек", "Эльбрус", "Белуха"], correct: 1 },
+      { q: "Где находятся Голубые озёра?", options: ["В Черекском районе", "В Приэльбрусье", "На Чегеме"], correct: 0 },
+      { q: "Что такое Чегемские водопады?", options: ["Водопады в Чегемском ущелье", "Озёра", "Ледники"], correct: 0 }
+    ]
+  }
+};
+
+/* ================== ЛОГИКА ================== */
+const app = document.getElementById("quizApp");
+const titleEl = document.getElementById("quizTitle");
+const subtitleEl = document.getElementById("quizSubtitle");
+
+const topic = new URLSearchParams(location.search).get("topic");
+let current = 0;
+let score = 0;
+let activeQuiz = null;
+
+function renderMenu() {
+  titleEl.textContent = "Тестирование";
+  subtitleEl.textContent = "Выберите тему и проверьте свои знания.";
+
+  app.innerHTML = `
+    <div class="quiz-intro">
+      <div>
+        <h2>Выберите тему</h2>
+        <p class="muted">Каждый тест — по одному уроку.</p>
+      </div>
+    </div>
+    <div class="lesson-list" style="margin-top:18px">
+      ${Object.entries(QUIZZES).map(([key, q]) => `
+        <a class="lesson-row" href="quiz.html?topic=${key}">
+          <div><h3>${q.title}</h3><p>${q.questions.length} вопроса</p></div>
+          <span class="tag">Тест</span>
+        </a>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderQuestion() {
+  const item = activeQuiz.questions[current];
+  app.innerHTML = `
+    <div class="quiz-progress muted">Вопрос ${current + 1} из ${activeQuiz.questions.length}</div>
+    <h2>${item.q}</h2>
+    <div class="answers">
+      ${item.options.map((opt, i) =>
+        `<button class="answer" data-i="${i}">${opt}</button>`
+      ).join("")}
+    </div>
+    <p class="feedback"></p>
+  `;
+
+  app.querySelectorAll(".answer").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const chosen = Number(btn.dataset.i);
+      const ok = chosen === item.correct;
+
+      app.querySelectorAll(".answer").forEach(b => b.disabled = true);
+      btn.classList.add(ok ? "correct" : "wrong");
+      if (!ok) {
+        app.querySelector(`.answer[data-i="${item.correct}"]`).classList.add("correct");
+      }
+
+      const fb = app.querySelector(".feedback");
+      fb.textContent = ok ? "Верно!" : "Неверно — правильный ответ подсвечен зелёным.";
+      if (ok) score++;
+
+      setTimeout(() => {
+        current++;
+        if (current < activeQuiz.questions.length) {
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      }, 1100);
+    });
+  });
+}
+
+function renderResult() {
+  const total = activeQuiz.questions.length;
+  const percent = Math.round(score / total * 100);
+  const verdict =
+    percent === 100 ? "Отлично! Материал усвоен." :
+    percent >= 60   ? "Хорошо, но есть что повторить." :
+                      "Стоит перечитать материал и попробовать снова.";
+
+  app.innerHTML = `
+    <div class="quiz-empty">
+      <div class="quiz-empty-icon">${percent >= 60 ? "✓" : "↻"}</div>
+      <h3>Результат: ${score} из ${total} (${percent}%)</h3>
+      <p class="muted">${verdict}</p>
+      <div class="quiz-actions">
+        <button class="btn" id="retry">Пройти заново</button>
+        <a class="btn secondary" href="${activeQuiz.back}">${activeQuiz.backLabel}</a>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("retry").addEventListener("click", () => {
+    current = 0; score = 0; renderQuestion();
+  });
+}
+
+/* ================== СТАРТ ================== */
+if (topic && QUIZZES[topic]) {
+  activeQuiz = QUIZZES[topic];
+  titleEl.textContent = "Тест: " + activeQuiz.title;
+  subtitleEl.textContent = "Ответьте на вопросы и узнайте результат.";
+  renderQuestion();
+} else {
+  renderMenu();
+}
+</script>
+</body>
+</html>
